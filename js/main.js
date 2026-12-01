@@ -5,7 +5,7 @@ import {
   transition,
   counts,
   eta,
-  reportCSV,
+  reportCSV, reportRows,
 } from "./state.js";
 import {
   esc,
@@ -16,6 +16,9 @@ import {
   entryButtons,
   environmentNotice,
 } from "./ui.js";
+import {recordingSession,scanRefuge} from "./media.js";
+import {offlineManual} from "./manual.js";
+import {routeInstruction} from "./routes.js";
 import { landing } from "./landing.js";
 import { secondaryView, followupActions, onLayoutChange } from "./secondary-views.js";
 
@@ -116,6 +119,7 @@ function navigate(next) {
 function launch(payload) {
   if (commit("entry", payload, false)) {
     navigate(payload.view);
+    if (payload.view === "alerta" && state.prefs.haptic) vibrate();
   }
 }
 function footer(v) {
@@ -137,7 +141,7 @@ function footer(v) {
   );
 }
 function tools() {
-  return "";
+  return view==="dispositivos" ? btn("resetDialog","Restablecer escenario de prueba",{kind:"outline"}) : "";
 }
 function titleHTML(title) {
   if (view === "alerta" && state.prefs.contrast)
@@ -234,6 +238,15 @@ function render(focus = true) {
   if (focus) root.querySelector("h1")?.focus({ preventScroll: true });
   else retainFocus(before);
 }
+const recording = recordingSession(payload=>commit("message",payload),message=>{
+  const output=document.querySelector("#record-status"); if(output) output.textContent=message;
+});
+let camera;
+function download(name,content,type) {
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement("a");a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function openDialog(title, body) {
   lastFocus = document.activeElement;
   document.querySelector("#dialog-content").innerHTML =
@@ -257,13 +270,12 @@ dialog.addEventListener("click", (e) => {
   }
 });
 dialog.addEventListener("close", () => {
+  camera?.abort();
   if (lastFocus?.isConnected) lastFocus.focus();
   else root.querySelector("h1")?.focus({ preventScroll: true });
 });
 function speech() {
-  const text = state.route.blocked
-    ? `Ascensores bloqueados. Sigue la ruta sin escaleras hacia ${state.route.destination}.`
-    : "Sigue de frente. Avanza 20 metros hacia la salida norte.";
+  const text = routeInstruction(state.route);
   if (!("speechSynthesis" in window)) {
     announce(`Voz no disponible. Instrucción: ${text}`);
     render(false);
@@ -271,8 +283,10 @@ function speech() {
   }
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
+  utterance.volume = 1;
   utterance.lang = "es-PE";
-  utterance.onerror = () => {
+  utterance.onerror = (event) => {
+    if (["interrupted","canceled"].includes(event.error)) return;
     announce(`No se pudo reproducir la voz. Instrucción: ${text}`, true);
     render(false);
   };
@@ -280,12 +294,25 @@ function speech() {
   announce(`Instrucción solicitada: ${text}`);
   render(false);
 }
+let hapticTimer;
+function stopHaptic() {
+  clearInterval(hapticTimer);
+  hapticTimer = null;
+  try { navigator.vibrate?.(0); } catch {}
+}
+function arrivalFeedback(){
+  try { navigator.vibrate?.(900); } catch {}
+  if(state.prefs.voice && window.speechSynthesis){const u=new SpeechSynthesisUtterance("Llegada registrada en la zona segura de prueba.");u.lang="es-PE";speechSynthesis.speak(u);}
+}
 function vibrate() {
+  if (!state.alert.active || state.alert.confirmed) return;
+  stopHaptic();
   let supported = false;
   try {
     supported =
       typeof navigator.vibrate === "function" &&
-      navigator.vibrate([200, 100, 200]);
+      navigator.vibrate(5000);
+    if (supported) hapticTimer = setInterval(()=>{ if (state.alert.confirmed || !state.alert.active) stopHaptic(); else navigator.vibrate(5000); },4900);
   } catch {}
   announce(
     supported
@@ -303,6 +330,30 @@ document.addEventListener("click", (e) => {
   const action = element.dataset.action,
     payload = JSON.parse(element.dataset.payload || "{}");
   switch (action) {
+    case "scanRefuge": {
+      const safeExit=view==="ruta";
+      const id=safeExit?"SALIDA":state.selectedRefuge;
+      if(!["A","B","SALIDA"].includes(id)) break;
+      openDialog("Leer QR de llegada",`<p>Cámara de prueba · ${safeExit?"Salida segura":"Refugio "+id}. Solo se acepta el QR de este escenario.</p><a href="assets/images/qr-refugio-${id}.png" download>Descargar código de ejemplo</a><video muted playsinline style="width:100%"></video><p role="status"></p>`);
+      camera=new AbortController();
+      scanRefuge(dialog.querySelector("video"),id,camera.signal,(ok,message)=>{
+        if(ok && (safeExit || id===state.selectedRefuge)){closeDialog();if(commit("arrive",{refuge:!safeExit}) && safeExit){ arrivalFeedback(); location.hash="/seguro"; }}
+        else dialog.querySelector('[role="status"]').textContent=message;
+      });
+      break;
+    }
+    case "recordVoice": recording.toggle(); break;
+    case "offlineManual": {
+      if(state.role!=="brigadista") break;
+      const m=state.missions.find(x=>x.id===(state.selectedMission || "R-014"));
+      download("manual-evacuaccess.html",offlineManual(state.people.find(x=>x.id===m?.personId)),"text/html");
+      break;
+    }
+    case "excel": {
+      const rows=reportRows(state).map(row=>"<Row>"+row.map(cell=>'<Cell><Data ss:Type="String">'+esc(String(cell??""))+"</Data></Cell>").join("")+"</Row>").join("");
+      download("evacuaccess-excel.xml",'<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Reporte"><Table>'+rows+"</Table></Worksheet></Workbook>","application/xml");
+      break;
+    }
     case "drill": {
       const detail = document.querySelector("#drill-detail");
       const label = drills[payload.index];
@@ -351,6 +402,7 @@ document.addEventListener("click", (e) => {
     }
     case "navigate":
       navigate(payload.view);
+    if (payload.view === "alerta" && state.prefs.haptic) vibrate();
       break;
     case "entry":
       launch(payload);
@@ -371,7 +423,7 @@ document.addEventListener("click", (e) => {
     case "confirmAlert":
       if (commit("confirmAlert", {}, false)) {
         try {
-          navigator.vibrate?.(0);
+          stopHaptic();
           if (state.prefs.haptic) navigator.vibrate?.(80);
         } catch {}
         if (state.prefs.voice) speech();
@@ -412,6 +464,7 @@ document.addEventListener("click", (e) => {
     case "safeConfirm":
       closeDialog();
       if (commit("arrive", {}, false)) {
+        arrivalFeedback();
         location.hash = "/seguro";
       }
       break;
@@ -542,6 +595,7 @@ document.addEventListener("click", (e) => {
       break;
     case "closeConfirm":
       closeDialog();
+      stopHaptic();
       commit("close");
       break;
     case "resetDialog":
@@ -551,6 +605,7 @@ document.addEventListener("click", (e) => {
       );
       break;
     case "resetConfirm":
+      stopHaptic();
       closeDialog();
       state = initialState();
       saveState(state);
@@ -659,7 +714,34 @@ document.addEventListener("keydown", (e) => {
     if (open) menu?.focus();
   }
 });
-window.addEventListener("hashchange", () => render());
+window.addEventListener("hashchange", () => {recording.cancel();camera?.abort();if(dialog.open) closeDialog();render();});
+window.addEventListener("pagehide",()=>{recording.cancel();camera?.abort();stopHaptic();});
+document.addEventListener("dragstart",event=>{
+  const item=event.target.closest("[data-drag-brigade]");
+  if(item) event.dataTransfer.setData("text/plain",item.dataset.dragBrigade);
+});
+document.addEventListener("dragover",event=>{if(event.target.closest("[data-drop-sector]")) event.preventDefault();});
+document.addEventListener("drop",event=>{
+  const zone=event.target.closest("[data-drop-sector]");
+  if(!zone || view!=="brigadas" || state.role!=="admin") return;
+  event.preventDefault();
+  const id=event.dataTransfer.getData("text/plain");
+  if(state.brigadiers.some(b=>b.id===id)) commit("sectorAssign",{id,sector:zone.dataset.dropSector});
+});
+setInterval(()=>{
+  if(state.closed) return;
+  const now=Date.now();
+  for(const mission of state.missions) {
+    if(mission.status!=="assigned" || !mission.deadline || mission.deadline>now) continue;
+    const floor=state.people.find(p=>p.id===mission.personId)?.floor;
+    const next=state.brigadiers.filter(b=>b.status==="available" && !mission.tried?.includes(b.id))
+      .sort((a,b)=>Number(b.floor===floor)-Number(a.floor===floor)||a.distance-b.distance)[0];
+    if(next) commit("assign",{requestId:mission.requestId,brigadierId:next.id,automatic:true});
+  }
+  if(state.watch && now>=state.watch.deadline && state.people[0].status!=="safe") commit("priority");
+  const counter=document.querySelector("[data-eta]");
+  if(counter){const seconds=Math.max(0,Math.ceil((Number(counter.dataset.eta)-now)/1000));counter.textContent="ETA del escenario: "+Math.floor(seconds/60)+" min "+seconds%60+" s";}
+},1000);
 onLayoutChange(() => { if (secondaryView(view, state)) render(false); });
 window.addEventListener("storage", () => {
   state = loadState();

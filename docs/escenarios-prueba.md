@@ -1,5 +1,21 @@
 # Escenarios de prueba reproducibles
 
+## Auditoría de diciembre de 2026
+
+Con `npm start` activo, ejecutar `node tests/core-audit.mjs` y `node tests/browser.mjs`. El primero admite `BASE_URL` para repetir los casos sobre GitHub Pages. El segundo prepara fixtures locales por caso. La [matriz](hu-trazabilidad.md) especifica las 90 acciones, resultados esperados, resultados obtenidos, evidencia y limitaciones.
+
+| Caso adicional | Acción reproducible | Comprobación |
+|---|---|---|
+| QR y llegada | Desde Ruta, abrir el lector y presentar primero el QR de Refugio A y luego el de salida. El diálogo permite descargar el código del destino. | El primero conserva el estado y el segundo registra A salvo. La automatización presenta fotogramas PNG al lector. |
+| Voz en chat | Permitir micrófono, comenzar y detener grabación, reproducir el mensaje. | Comprobar bytes, tipo y avance de reproducción. A los 12 s se detiene por sí solo. Archivos vacíos o de 50 000 bytes o más se descartan. |
+| Rutas | Probar bloqueo del corredor norte desde Ruta. | El itinerario de 80 m al patio cambia a un refugio alcanzable del nivel. |
+| ETA y asignación | Asignar a Luis, abrir asistencia y dejar vencer 30 s sin aceptar. | La estimación cambia y la tarjeta pasa a Carla. |
+| Inactividad y pérdida de señal | En Solicitudes, abrir Escenario de prueba e iniciar uno de los dos relojes de 120 s. | Al vencer, la prioridad y el motivo aparecen en la ficha. |
+| Sectores | Arrastrar una ficha al sector Sur o cambiar el selector con teclado y confirmar. | El sector se conserva al volver a consultar la cobertura. |
+| Informe y manual | Descargar el libro desde Reportes. Desde la ficha de misión guardar el manual y abrir la copia sin red. | El libro contiene las filas de la sesión. La copia offline identifica el material pendiente de autorización. |
+
+## Pruebas de referencia anteriores
+
 Iniciar `npm start` en una terminal y ejecutar `npm test` y `npm run test:browser` en otra. `tests/browser.mjs` restaura una fixture por caso y usa acciones reales del DOM. Las únicas fixtures que completan estados directamente preparan precondiciones de prueba, como el censo previo al despeje.
 
 | Caso | Preparación y acción / resultado esperado | Resultado obtenido | Estado y evidencia |

@@ -13,7 +13,7 @@ if (existing?.isSymbolicLink()) throw new Error("dist/ no puede ser un enlace si
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 for (const name of ["css", "js", "assets", "docs"])
-  await cp(path.join(root, name), path.join(output, name), { recursive: true });
+  await cp(path.join(root, name), path.join(output, name), { recursive: true, filter: source => path.relative(root,source).split(path.sep).join("/") !== "docs/evidencias/ci" });
 for (const name of ["index.html", "README.md", ".nojekyll"])
   await copyFile(path.join(root, name), path.join(output, name));
 console.log("Sitio estático preparado en dist/");

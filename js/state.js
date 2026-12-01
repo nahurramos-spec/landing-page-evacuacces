@@ -5,6 +5,7 @@ export const statuses = {
   refuge: "En refugio",
   safe: "Evacuados",
 };
+import {pathTo} from "./routes.js";
 export function initialState() {
   const people = Array.from({ length: 65 }, (_, i) => ({
     id: `P${i + 1}`,
@@ -186,8 +187,12 @@ export function transition(current, action, payload = {}) {
   };
   const reroute = () => {
     const r = s.refuges.find((x) => x.id === s.selectedRefuge);
-    if (!r || !refugeAvailable(s, r)) {
-      const next = s.refuges.find((x) => refugeAvailable(s, x));
+    if (!r || !refugeAvailable(s, r) || !pathTo("Refugio "+r.id,s.route.obstructions)) {
+      const reachable = s.refuges.filter(refuge => refugeAvailable(s,refuge))
+        .map(refuge => ({refuge, path:pathTo("Refugio "+refuge.id,s.route.obstructions)}))
+        .filter(candidate => candidate.path)
+        .sort((a,b) => a.path.distance-b.path.distance);
+      const next = reachable[0]?.refuge;
       s.selectedRefuge = next?.id ?? null;
       s.route.destination = next ? `Refugio ${next.id}` : "Esperar asistencia";
       s.route.notice = next
@@ -218,7 +223,7 @@ export function transition(current, action, payload = {}) {
             personId: r.personId,
             brigadierId: "B1",
             status: "assigned",
-            assignedAt: Date.now(),
+            assignedAt: Date.now(), deadline:Date.now()+30000, tried:["B1"],
           });
         }
       }
@@ -250,19 +255,24 @@ export function transition(current, action, payload = {}) {
       result = "Alerta confirmada. Estado: Evacuando";
       break;
     case "nextStep":
-      s.route.step = Math.min(4, s.route.step + 1);
-      result = `Paso ${s.route.step} de 4`;
+      s.route.step = Math.min(1 + (pathTo(s.route.destination,s.route.obstructions)?.nodes.length || 1), s.route.step + 1);
+      result = `Paso ${s.route.step}`;
       break;
+    case "obstruction":
+      s.route.obstructions = ["Corredor norte"];
+      // El bloqueo de un recorrido también inicia la búsqueda de refugio.
     case "block":
+      s.route.step = 2;
+      s.selectedRefuge = null;
       s.route.blocked = true;
       s.obstacles = ["Ascensor 1 bloqueado", "Ascensor 2 bloqueado"];
       s.route.destination = `Refugio ${s.selectedRefuge || "A"}`;
       reroute();
-      s.route.notice = `Ruta recalculada: ${s.route.destination}, mismo nivel y sin escaleras`;
+      if (s.selectedRefuge) s.route.notice = `Ruta recalculada: ${s.route.destination}, mismo nivel y sin escaleras`;
       result = s.route.notice;
       break;
     case "elevator":
-      if (s.route.blocked)
+      if (s.route.blocked || s.alert.active)
         throw Error(
           "Ascensores 1 y 2 bloqueados. Usa el desvío al refugio del mismo nivel.",
         );
@@ -309,6 +319,7 @@ export function transition(current, action, payload = {}) {
       s.messages.push({
         id: `MSG-${s.messages.length + 1}`,
         text: payload.text.trim().slice(0, 500),
+        ...(payload.audio ? {audio:payload.audio,bytes:payload.bytes}:{}),
         sender: s.role,
         status: s.online ? "sent" : "pending",
         at: Date.now(),
@@ -330,8 +341,11 @@ export function transition(current, action, payload = {}) {
       const r = s.refuges.find((x) => x.id === payload.id);
       if (!r || !refugeAvailable(s, r))
         throw Error("Refugio no disponible. Elige la alternativa indicada");
+      if (!pathTo("Refugio "+r.id,s.route.obstructions))
+        throw Error("El corredor hacia este refugio está bloqueado.");
       s.selectedRefuge = r.id;
       s.route.destination = `Refugio ${r.id}`;
+      s.route.step = 2;
       result = `Ruta actualizada hacia Refugio ${r.id}`;
       break;
     }
@@ -405,6 +419,7 @@ export function transition(current, action, payload = {}) {
       b.status = "mission";
       let m = s.missions.find((x) => x.requestId === r.id);
       if (m) {
+        m.assignedAt = Date.now();
         m.brigadierId = b.id;
         m.status = "assigned";
       } else
@@ -416,6 +431,9 @@ export function transition(current, action, payload = {}) {
           status: "assigned",
           assignedAt: Date.now(),
         });
+      const assigned = s.missions.find(x=>x.requestId===r.id);
+      assigned.tried = payload.automatic ? [...(assigned.tried || []), b.id] : [b.id];
+      assigned.deadline = Date.now()+30000;
       result = `${r.id}: ${b.name} asignado · ETA ${b.eta} min`;
       break;
     }
@@ -488,7 +506,15 @@ export function transition(current, action, payload = {}) {
       s.sectors[0].hazard = true;
       result = "Sensor de prueba: incendio en Piso 2 · Sector norte";
       break;
+    case "watch":
+      if (s.closed) throw Error("El evento ha finalizado");
+      p.priority = false;
+      s.watch = {type:payload.type, deadline:Date.now()+120000};
+      result = "Escenario iniciado · 120 segundos";
+      break;
     case "priority":
+      p.priorityReason=s.watch?.type || "inactividad";
+      s.watch = null;
       p.priority = true;
       result =
         "Prioridad 1: María López · 120 s sin movimiento / pérdida de señal de prueba";
@@ -505,7 +531,15 @@ export function transition(current, action, payload = {}) {
         scope: payload.scope,
         confirmed: false,
       };
+      p.priority = false;
+      s.watch = {type:"inactividad",deadline:Date.now()+120000};
       s.closed = false;
+      s.route.blocked = true;
+      s.route.obstructions = [];
+      s.selectedRefuge = null;
+      reroute();
+      s.route.step = 2;
+      s.route.notice = "Ascensores bloqueados · "+s.route.destination;
       result = `Alerta registrada sin transmisión real: ${payload.event} · ${payload.scope} · ${payload.scope === "Piso 2" ? s.people.filter((x) => x.floor === 2 && x.building === "B").length : s.people.length} personas del entorno`;
       break;
     case "clearSector": {
@@ -562,6 +596,7 @@ export function transition(current, action, payload = {}) {
         : "Paquete preparado. No se ha realizado ningún envío externo";
       break;
     case "close":
+      s.watch = null;
       s.closed = true;
       s.alert.active = false;
       if (s.external) s.external.status = "Expirado";
@@ -648,8 +683,8 @@ export function saveState(s, storage = globalThis.localStorage) {
     return false;
   }
 }
-export function reportCSV(s) {
-  const rows = [
+export function reportRows(s) {
+  return [
     [
       "Tipo",
       "Identificador",
@@ -661,6 +696,8 @@ export function reportCSV(s) {
       "Necesidades / Detalle",
       "Fecha ISO",
     ],
+    ["Resumen","","Tasa de evacuación","","","",Math.round(100*counts(s).safe/s.people.length)+" %"],
+    ["Resumen","","Solicitudes fallidas","","","",s.sos.filter(r=>r.status==="failed").length],
     ...s.people.map((p) => [
       "Persona",
       p.id,
@@ -695,6 +732,9 @@ export function reportCSV(s) {
       new Date(e.at).toISOString(),
     ]),
   ];
+}
+export function reportCSV(s) {
+  const rows = reportRows(s);
   return (
     "\uFEFF" +
     rows

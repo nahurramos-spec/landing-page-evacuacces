@@ -1,5 +1,22 @@
 # Resultados de QA
 
+## Auditoría del 1 de diciembre de 2026
+
+Se revisaron las 30 historias y sus tres criterios del Product Backlog. Resultado individual: **34 verificados, 38 parciales y 18 pendientes**. Las pruebas de software aprobadas incluyen casos de rechazo, modos de prueba y confirmaciones locales. [Matriz individual](hu-trazabilidad.md)
+
+| Ejecución local | Resultado |
+|---|---|
+| Estado | 24 pruebas aprobadas. |
+| Navegador amplio | 31 pruebas aprobadas. Incluye censo, despeje, solicitudes, impresión PDF y revisión de desbordamiento. [Resultados](evidencias/auditoria-navegador.json) |
+| Producto y comprobaciones puntuales | 7 pruebas de producto y 3 puntuales aprobadas. |
+| Inventario | 71 vistas en 390, 768 y 1440 px. |
+| Recorridos desde portada | Siete accesos y seis flujos ejercitados en 1440 × 900 y 390 × 844. |
+| Grafo, QR, grabación, ETA, arrastre, Excel y manual offline | Decodificación real de QR con vídeo generado en el ensayo. MediaRecorder generó **3.523 bytes de WebM/Opus** en aproximadamente 2 s; el elemento de audio avanzó durante la reproducción. Micrófono sintético. [Medición local](evidencias/auditoria-core.json) |
+
+La prueba de impresión usa el motor de Chromium. La del libro Excel valida SpreadsheetML. Cámara física, percepción háptica, calidad de audio con ruido, lectores de pantalla físicos y recepción entre equipos quedan pendientes.
+
+## Ejecución histórica de noviembre
+
 Ejecución local: 2026-11-23T01:00:14.736Z. Navegador: Chrome 157.0.8103.79, modo headless en Windows.
 
 - Estado: **24 aprobadas, 0 fallidas**, evidencia TAP.

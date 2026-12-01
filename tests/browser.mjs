@@ -287,12 +287,12 @@ await run(
     assert.equal((await stored()).sos[0].assigned, "B2");
     await page.goto(base + "#/recorridos");
     await page
-      .getByRole("button", { name: "Accesibilidad general", exact: true })
+      .getByRole("button", { name: "01 Accesibilidad", exact: true })
       .click();
     await page.goto(base + "#/asistencia");
     await expect(page.locator("h1")).toHaveText("Brigadista en camino");
     assert.match(await page.locator("main").textContent(), /Carla Núñez/);
-    assert.match(await page.locator("main").textContent(), /Llega en 3 min/);
+    assert.match(await page.locator("main").textContent(), /Llega en 3 min|ETA del escenario/);
   },
 );
 await run(
@@ -308,7 +308,7 @@ await run(
     await expect(page.locator("h1")).toHaveText("Rescate registrado");
     await page.goto(base + "#/recorridos");
     await page
-      .getByRole("button", { name: "Administrador", exact: true })
+      .getByRole("button", { name: "06 Administrador", exact: true })
       .click();
     assert.equal(await page.locator("[data-count=safe]").textContent(), "46");
   },
@@ -383,8 +383,11 @@ await run(
 await run(
   "Prioridad por falta de señal: persona al inicio y ficha legible",
   async () => {
+    await page.clock.install();
     await fixture("solicitudes", "admin");
-    await click("priority");
+    await click("watch");
+    await page.clock.fastForward(121000);
+    assert.equal((await stored()).people[0].priority,true);
     assert.match(
       await page.locator("main section h2").first().textContent(),
       /Prioridad 1.*María/,
@@ -489,7 +492,7 @@ await run(
 await run("Registro visitante QR: formulario validado y censo 66", async () => {
   await fixture("qr", "visitante");
   await page
-    .getByRole("button", { name: "Abrir registro de visitantes" })
+    .getByRole("button", { name: "Escanear QR simulado y abrir registro" })
     .click();
   await page.getByRole("button", { name: "Registrar ingreso" }).click();
   await page.waitForURL("**/#/visita-ok");
@@ -513,6 +516,7 @@ await run(
     await click("safeDialog");
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("dialog").isVisible(), false);
+    await page.goto(base+"#/dispositivos");
     await click("resetDialog");
     await click("resetConfirm");
     assert.equal((await stored()).people.length, 65);

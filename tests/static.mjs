@@ -46,6 +46,8 @@ assert.equal(
 );
 const trace = await fs.readFile("docs/hu-trazabilidad.md", "utf8");
 assert.equal((trace.match(/^\| HU-\d+/gm) || []).length, 30);
+for (const id of ["CA01","CA02","CA03"])
+  assert.equal(trace.split("\n").filter(line=>line.startsWith("| "+id+" |")).length,30);
 results.push({
   case: "Matriz: exactamente 30 HU y 90 criterios oficiales",
   status: "APROBADA",

@@ -554,3 +554,9 @@ html[data-text-size="200"] .persistent > * {
 [data-action="drillStop"] { background: #ffdba6; color: #111; }
 .panel.success-panel { background: #eaf4ee; }
 .contrast .sample-actions, .contrast [data-view="historial"] .panel, .contrast .panel.success-panel { background: #000; }
+html:not(.contrast) #ppe .safe-text { color: #185331; }
+.brigade-available, .route-open { background: #eaf4ee; color: #185331; }
+.brigade-mission { background: #fff1bf; color: #513b00; }
+.brigade-offline { background: #eee; color: #383838; }
+.route-blocked { background: #ffe4e1; color: #771c1c; }
+[data-drag-brigade] { display: inline-block; cursor: grab; margin: .25rem; }

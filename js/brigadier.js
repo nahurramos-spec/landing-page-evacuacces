@@ -8,6 +8,7 @@ import {
   missionLabels,
   controls,
 } from "./ui.js";
+import {manual} from "./manual.js";
 import { map } from "./map.js";
 export function brigadeView(view, s) {
   const current = s.missions.find(
@@ -19,7 +20,7 @@ export function brigadeView(view, s) {
       return {
         title: "Misiones de rescate",
         hu: "HU-34 HU-37",
-        body: `<p>${s.sos.filter((r) => r.status !== "rescued").length} misiones activas · ${s.alert.event}</p>${s.sos
+        body: `<p>${s.sos.filter((r) => r.status !== "rescued").length} misiones activas · ${s.alert.event}</p>${[...s.sos].sort((a,b)=>Number(s.people.find(p=>p.id===b.personId).priority)-Number(s.people.find(p=>p.id===a.personId).priority))
           .map((r, index) => {
             const m = s.missions.find((x) => x.requestId === r.id),
               p = s.people.find((x) => x.id === r.personId),
@@ -27,7 +28,7 @@ export function brigadeView(view, s) {
             if (index === 0)
               return panel(
                 `${r.id} · ${m ? (m.status === "assigned" ? "Asignada a ti" : missionLabels[m.status]) : "Pendiente"}`,
-                `<p>${esc(p.name)} · Usuario sordo y movilidad reducida<br>Edificio ${p.building} · ${floor} · ${esc(p.location)}<br>Comunicación: ${esc(p.channel)}.</p>${m ? btn("openMission", m.status === "assigned" ? `Aceptar misión ${r.id}` : `Ver misión ${r.id}`, { payload: { id: r.id }, hu: "HU-37" }) : btn("queueMission", `Aceptar misión ${r.id}`, { payload: { id: r.id }, hu: "HU-37" })}`,
+                `<p>${esc(p.name)} · ${esc(p.needs.join(" · "))}${p.priority ? " · Prioridad: 120 s sin movimiento o señal de prueba" : ""}<br>Edificio ${p.building} · ${floor} · ${esc(p.location)}<br>Comunicación: ${esc(p.channel)}.</p>${m ? btn("openMission", m.status === "assigned" ? `Aceptar misión ${r.id}` : `Ver misión ${r.id}`, { payload: { id: r.id }, hu: "HU-37" }) : btn("queueMission", `Aceptar misión ${r.id}`, { payload: { id: r.id }, hu: "HU-37" })}`,
               );
             return btn(
               "queueMission",
@@ -65,7 +66,7 @@ export function brigadeView(view, s) {
       return {
         title: "Manual de transferencia",
         hu: "HU-43",
-        body: `${panel("Protocolo no disponible", "<p>No se ha incorporado un protocolo de transferencia validado por profesionales.</p><p>Se requiere un documento profesional aprobado para habilitar este manual.</p>", "info")}${go("mision", "Volver a la misión")}`,
+        body: `${manual(p)}${btn("offlineManual","Guardar manual para consulta sin conexión",{kind:"outline"})}${go("mision", "Volver a la misión")}`,
       };
     case "masivo":
       return {
@@ -94,7 +95,7 @@ export function brigadeView(view, s) {
       return {
         title: "Mapa operativo de brigada",
         hu: "HU-32 HU-44",
-        body: `${map(s)}${panel("Localización prioritaria", `<p>María López · Edificio B · Piso 2 · Aula 204<br>Auditiva + motora · ${s.people[0].priority ? "120 s sin movimiento · Señal pendiente" : "Solicitud SOS"}</p>`)}${go("mision", "Consultar necesidad de la persona")}${controls("brigade-priority-controls", btn("priority", "Marcar sin movimiento o sin señal", { kind: "outline", hu: "HU-44" }))}`,
+        body: `${map(s)}${panel("Localización prioritaria", `<p>María López · Edificio B · Piso 2 · Aula 204<br>Auditiva + motora · ${s.people[0].priority ? "120 s sin movimiento · Señal pendiente" : "Solicitud SOS"}</p>`)}${go("mision", "Consultar necesidad de la persona")}${controls("brigade-priority-controls", btn("watch", "Probar inactividad durante 120 s", {kind:"outline",payload:{type:"inactividad"}}) + btn("watch","Probar pérdida de señal durante 120 s",{kind:"outline",payload:{type:"señal"}}))}`,
       };
     default:
       return null;

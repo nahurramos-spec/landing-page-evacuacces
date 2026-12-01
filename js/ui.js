@@ -20,7 +20,7 @@ export const icon = (name, alt = "", cls = "") =>
   `<img class="icon ${cls}" src="assets/icons/${name}.svg" alt="${esc(alt)}">`;
 export const note = (t) => `<p class="small-copy muted">${t}</p>`;
 export const environmentNotice = () => "";
-export const controls = () => "";
+export const controls = (id,body) => `<details data-panel="${esc(id)}"><summary>Escenario de prueba</summary><div class="stack">${body}</div></details>`;
 // Conserva los registros anteriores; adapta únicamente su presentación.
 export const productText = (value) => String(value ?? "");
 export const check = (name, label, checked = false) =>

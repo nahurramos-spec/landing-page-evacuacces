@@ -180,7 +180,7 @@ test("HU-40: CSV verificable, censo y auditoría reales de la sesión; escapa co
   assert.match(csv, /Identificador/);
   assert.match(csv, /P65/);
   assert.match(csv, /Texto ""seguro"", prueba/);
-  assert.equal(csv.split("\r\n").length, 67);
+  assert.equal(csv.split("\r\n").length, 69);
 });
 test("HU-41: cambio de sector y desconexión simulada", () => {
   let s = apply(initialState(), "sectorAssign", { id: "B1", sector: "Sur" });
