@@ -15,6 +15,10 @@ Se revisaron las 30 historias y sus tres criterios del Product Backlog. Resultad
 
 La prueba de impresión usa el motor de Chromium. La del libro Excel valida SpreadsheetML. Cámara física, percepción háptica, calidad de audio con ruido, lectores de pantalla físicos y recepción entre equipos quedan pendientes.
 
+### Comprobación en GitHub Pages
+
+Tras el [despliegue del código 1d0a27c](https://github.com/nahurramos-spec/landing-page-evacuacces/actions/runs/46596773705), se repitieron los siete accesos y los seis recorridos de aceptación con Chromium en 1440 × 900 y 390 × 844 sobre la URL pública. Pasaron en ambos tamaños. Los 50 recursos publicados coincidieron con los del repositorio. El ensayo público de voz produjo 3.398 bytes de WebM/Opus y verificó que la reproducción avanzaba. También se comprobó que la misión aceptada conserva su brigadista después de 30 s y que la pérdida de señal de prueba activa prioridad después de 120 s. [Evidencia del ensayo público](evidencias/auditoria-pages.json)
+
 ## Ejecución histórica de noviembre
 
 Ejecución local: 2026-11-23T01:00:14.736Z. Navegador: Chrome 157.0.8103.79, modo headless en Windows.
