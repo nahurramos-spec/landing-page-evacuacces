@@ -1,5 +1,5 @@
 import {
-  initialState,
+  initialState, STORAGE_KEY,
   loadState,
   saveState,
   transition,
@@ -18,6 +18,8 @@ import {
 } from "./ui.js";
 import {recordingSession,scanRefuge} from "./media.js";
 import {offlineManual} from "./manual.js";
+import {listenAlerts} from "./tab-alerts.js";
+import {candidateFor, routeClock} from "./scenario.js";
 import {routeInstruction} from "./routes.js";
 import { landing } from "./landing.js";
 import { secondaryView, followupActions, onLayoutChange } from "./secondary-views.js";
@@ -34,6 +36,10 @@ let state = loadState(),
   isError = false,
   lastFocus = null,
   visitorKey = crypto.randomUUID();
+try {
+  const localRole=JSON.parse(sessionStorage.getItem("evacuaccess-tab-role"));
+  if(localRole && ["usuario","admin","brigadista","visitante"].includes(localRole.role)) Object.assign(state,localRole);
+} catch {}
 const root = document.querySelector("#root"),
   dialog = document.querySelector("#dialog");
 const userLinks = [
@@ -91,6 +97,7 @@ function preferences() {
 }
 function commit(action, payload = {}, rerender = true) {
   try {
+    if(action==="emit") payload={...payload,deliveryId:crypto.randomUUID()};
     const next = transition(state, action, payload);
     state = next.state;
     const saved = saveState(state);
@@ -118,6 +125,7 @@ function navigate(next) {
 }
 function launch(payload) {
   if (commit("entry", payload, false)) {
+    try { sessionStorage.removeItem("evacuaccess-tab-role"); } catch {}
     navigate(payload.view);
     if (payload.view === "alerta" && state.prefs.haptic) vibrate();
   }
@@ -177,8 +185,10 @@ function render(focus = true) {
     ...root.querySelectorAll("details[open][data-panel]"),
   ].map((node) => node.dataset.panel);
   preferences();
+  const previousView=view;
   const hash = location.hash;
   view = hash.startsWith("#/") ? hash.slice(2).split("?")[0] : "landing";
+  if(view==="refugio" && previousView!==view && !state.route.blocked && state.people[0].status!=="refuge") commit("recommendRefuge",{},false);
   if (view === "landing") {
     root.innerHTML = landing();
     document.title = "EvacuAccess · Evacuación accesible";
@@ -555,16 +565,17 @@ document.addEventListener("click", (e) => {
       closeDialog();
       commit("sectorArrival", { ...payload, confirm: true });
       break;
+    case "movePerson": closeDialog();commit("moveSample",payload);break;
     case "marker": {
       const p =
         payload.type === "sos"
           ? state.people[0]
           : payload.type === "person"
-            ? state.people[2]
+            ? state.people.find(p=>p.id===payload.id) || state.people[2]
             : null;
       openDialog(
         payload.type === "brigade" ? "Brigadistas por sector" : p.name,
-        `<p>${p ? `Edificio ${p.building} · Piso ${p.floor} · ${esc(p.location)}<br>${esc(p.needs.join(" · "))}<br>Canal: ${esc(p.channel)}` : state.brigadiers.map((b) => `${esc(b.name)} · ${esc(b.sector)}`).join("<br>")}</p>${noteLocal("Ubicaciones de prueba.")}`,
+        `<p>${p ? `Edificio ${p.building} · Piso ${p.floor} · ${esc(p.location)}<br>${esc(p.needs.join(" · "))}<br>Canal: ${esc(p.channel)}` : state.brigadiers.map((b) => `${esc(b.name)} · ${esc(b.sector)}`).join("<br>")}</p>${p ? btn("movePerson","Mover marcador de prueba",{kind:"outline",payload:{id:p.id}}):""}${noteLocal("Ubicaciones de prueba.")}`,
       );
       break;
     }
@@ -607,6 +618,7 @@ document.addEventListener("click", (e) => {
     case "resetConfirm":
       stopHaptic();
       closeDialog();
+      try {sessionStorage.removeItem("evacuaccess-tab-role");} catch {}
       state = initialState();
       saveState(state);
       visitorKey = crypto.randomUUID();
@@ -731,11 +743,19 @@ document.addEventListener("drop",event=>{
 setInterval(()=>{
   if(state.closed) return;
   const now=Date.now();
+  const clock=document.querySelector("[data-route-clock]");
+  if(clock){
+    const t=routeClock(state,now);
+    if(t){clock.className=t.late?"danger-text":"safe-text";clock.textContent="Transcurrido: "+t.elapsed+" s · Restante estimado: "+(t.remaining??"—")+" s · "+(t.late?"Supera el margen del escenario":"Dentro del margen del escenario");}
+  }
+  for(const r of state.sos.filter(r=>r.status==="pending" && r.dispatchAt && r.dispatchAt<=now)){
+    if(candidateFor(state,state.people.find(p=>p.id===r.personId))) commit("autoAssign",{requestId:r.id});
+  }
+  for(const b of state.brigadiers) if(b.lossAt && b.lossAt<=now) commit("lossEnd",{id:b.id});
+  if(state.online && navigator.onLine) for(const m of state.messages.filter(m=>m.status==="pending")) commit("retryMessage",{id:m.id});
   for(const mission of state.missions) {
     if(mission.status!=="assigned" || !mission.deadline || mission.deadline>now) continue;
-    const floor=state.people.find(p=>p.id===mission.personId)?.floor;
-    const next=state.brigadiers.filter(b=>b.status==="available" && !mission.tried?.includes(b.id))
-      .sort((a,b)=>Number(b.floor===floor)-Number(a.floor===floor)||a.distance-b.distance)[0];
+    const next=candidateFor(state,state.people.find(p=>p.id===mission.personId),mission.tried);
     if(next) commit("assign",{requestId:mission.requestId,brigadierId:next.id,automatic:true});
   }
   if(state.watch && now>=state.watch.deadline && state.people[0].status!=="safe") commit("priority");
@@ -743,8 +763,20 @@ setInterval(()=>{
   if(counter){const seconds=Math.max(0,Math.ceil((Number(counter.dataset.eta)-now)/1000));counter.textContent="ETA del escenario: "+Math.floor(seconds/60)+" min "+seconds%60+" s";}
 },1000);
 onLayoutChange(() => { if (secondaryView(view, state)) render(false); });
-window.addEventListener("storage", () => {
-  state = loadState();
+listenAlerts(latest=>{
+  if(state.role!=="usuario" || !view || ["landing","recorridos","acceso"].includes(view)) return false;
+  const person=state.people[0];
+  if(latest.alert.scope==="Piso 2" && (person.floor!==2 || person.building!=="B")) return false;
+  state={...latest,role:state.role,entry:state.entry};
+  navigate("alerta");
+  if(state.prefs.haptic) vibrate();
+  return true;
+},()=>{if(view==="emitida") render(false);});
+window.addEventListener("storage", (event) => {
+  if(event.key!==STORAGE_KEY && event.key!==null) return;
+  const {role,entry}=state;
+  try {sessionStorage.setItem("evacuaccess-tab-role",JSON.stringify({role,entry}));} catch {}
+  state = {...(event.newValue ? JSON.parse(event.newValue) : loadState()),role,entry};
   render(false);
 });
 document.querySelector(".skip").addEventListener("click", (event) => {

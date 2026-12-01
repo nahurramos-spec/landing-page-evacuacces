@@ -1,5 +1,6 @@
 import { screenStates, relatedActions } from "./screen-states.js";
 import { btn, esc, panel } from "./ui.js";
+import {receipts} from "./tab-alerts.js";
 import { map } from "./map.js";
 
 const compact = matchMedia("(max-width: 600px)");
@@ -63,7 +64,7 @@ export function secondaryView(view, state, review = {}) {
       ? `<p>${esc(event.detail)}</p><p>${esc(new Date(event.at).toLocaleString("es-PE"))}</p>`
       : "<p>Todavía no hay un registro de esta operación.</p>", event && ["emitida","rescatado"].includes(view) ? "success-panel" : "")
       + content.filter(node => node.label).map((node,index) => btn("screenAction", esc(node.label), {kind:index ? "outline" : "", payload:{target:node.target,label:node.label}})).join("");
-    if (view === "emitida" && event?.scope) body += `<strong>${esc(event.event)}</strong><p>${esc(event.scope)} · Sin confirmación de recepción en otros dispositivos.</p>`;
+    if (view === "emitida" && event?.scope) body += `<strong>${esc(event.event)}</strong><p>${esc(event.scope)} · Acuses de otras pestañas: ${receipts(event.deliveryId)}. Sin confirmación de recepción en otros dispositivos.</p>`;
   } else {
     body = content.map(node => block(node, view)).join("");
   }

@@ -14,18 +14,16 @@ export const passages = [
   ["Aula 204","Patio norte",6,120,0,"ascensor"]
 ];
 export function pathTo(destination, blocked = [], edges = passages) {
-  const queue = [{nodes:["Aula 204"], distance:0}], visited = new Set();
+  const queue = [{nodes:["Aula 204"], distance:0,width:Infinity,slope:0,lengths:[]}];
   while (queue.length) {
-    queue.sort((a,b)=>a.distance-b.distance);
+    queue.sort((a,b)=>b.width-a.width || a.slope-b.slope || a.distance-b.distance);
     const path = queue.shift(), here = path.nodes.at(-1);
-    if (visited.has(here)) continue;
     if (here === destination) return path;
-    visited.add(here);
     for (const [a,b,length,width,slope,type] of edges) {
       if (type === "escalera" || type === "ascensor" || width < 90 || slope > 8) continue;
       const next = a === here ? b : b === here ? a : null;
-      if (next && !blocked.includes(next) && !visited.has(next))
-        queue.push({nodes:[...path.nodes,next],distance:path.distance+length});
+      if (next && !blocked.includes(next) && !path.nodes.includes(next))
+        queue.push({nodes:[...path.nodes,next],distance:path.distance+length,width:Math.min(path.width,width),slope:Math.max(path.slope,slope),lengths:[...path.lengths,length]});
     }
   }
   return null;
@@ -35,7 +33,5 @@ export function routeInstruction(route) {
   if (!path) return "Sin trayecto accesible disponible. Solicita asistencia.";
   const i = Math.max(0,route.step-2);
   if (i >= path.nodes.length-1) return "Llegada al destino del escenario.";
-  const a=path.nodes[i], b=path.nodes[i+1];
-  const edge=passages.find(([x,y])=>(a===x && b===y)||(a===y && b===x));
-  return `Avanza ${edge[2]} metros hacia ${b}.`;
+  return `Avanza ${path.lengths[i]} metros hacia ${path.nodes[i+1]}.`;
 }

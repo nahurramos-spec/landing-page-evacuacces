@@ -560,3 +560,20 @@ html:not(.contrast) #ppe .safe-text { color: #185331; }
 .brigade-offline { background: #eee; color: #383838; }
 .route-blocked { background: #ffe4e1; color: #771c1c; }
 [data-drag-brigade] { display: inline-block; cursor: grab; margin: .25rem; }
+
+/* El tipo de emergencia conserva 24 pt incluso en la vista compacta. */
+.alert-view .emergency h2 { font-size: max(32px, 2rem); }
+html:not(.contrast) .alert-view .emergency { color: #fff; background: #902424; }
+html:not(.contrast) .alert-view .emergency h2 { color: #fff; }
+#dialog[open]:has(.enlarged-card) {
+  inset: 0; margin: 0; width: 100%; height: 100dvh; max-width: none;
+  max-height: none; box-sizing: border-box; border: 0; overflow: auto;
+}
+#dialog:has(.enlarged-card) #dialog-content { min-height: 100%; display: grid; align-content: center; gap: 1rem; }
+.need-stripe { border-inline-start: .4rem solid currentColor; padding: .65rem; background: #eaf3ff; color: #173758; }
+.person-pins { display: flex; flex-wrap: wrap; gap: .35rem; }
+.person-pins .btn { width: auto; white-space: normal; font-size: 1rem; }
+.person-pins .pin-auditiva { border-inline-start: .5rem solid #795320; }
+.person-pins .pin-visual { border-inline-start: .5rem solid #414a90; }
+.person-pins .pin-motora { border-inline-start: .5rem solid #227350; }
+.person-pins .pin-multiple { border-inline-start: .5rem solid #912a28; }

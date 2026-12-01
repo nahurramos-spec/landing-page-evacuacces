@@ -5,6 +5,7 @@ export const statuses = {
   refuge: "En refugio",
   safe: "Evacuados",
 };
+import {candidateFor, leastOccupied, incidents} from "./scenario.js";
 import {pathTo} from "./routes.js";
 export function initialState() {
   const people = Array.from({ length: 65 }, (_, i) => ({
@@ -192,7 +193,7 @@ export function transition(current, action, payload = {}) {
         .map(refuge => ({refuge, path:pathTo("Refugio "+refuge.id,s.route.obstructions)}))
         .filter(candidate => candidate.path)
         .sort((a,b) => a.path.distance-b.path.distance);
-      const next = reachable[0]?.refuge;
+      const next = s.route.blocked ? reachable[0]?.refuge : leastOccupied(s);
       s.selectedRefuge = next?.id ?? null;
       s.route.destination = next ? `Refugio ${next.id}` : "Esperar asistencia";
       s.route.notice = next
@@ -251,10 +252,13 @@ export function transition(current, action, payload = {}) {
     case "confirmAlert":
       if (!s.alert.active) throw Error("No hay alerta activa");
       s.alert.confirmed = true;
+      s.route.startedAt ??= Date.now();
       if (p.status === "risk") p.status = "evacuating";
       result = "Alerta confirmada. Estado: Evacuando";
       break;
     case "nextStep":
+      if (s.watch?.type==="inactividad") s.watch.deadline=Date.now()+120000;
+      s.route.startedAt ??= Date.now();
       s.route.step = Math.min(1 + (pathTo(s.route.destination,s.route.obstructions)?.nodes.length || 1), s.route.step + 1);
       result = `Paso ${s.route.step}`;
       break;
@@ -292,6 +296,7 @@ export function transition(current, action, payload = {}) {
       }
       r.status = payload.fail ? "failed" : "pending";
       r.sentAt = Date.now();
+      r.dispatchAt = payload.fail ? null : Date.now()+3000;
       result = payload.fail
         ? "No se pudo enviar. Solicitud conservada para reintentar."
         : "Solicitud registrada · Edificio B · Piso 2 · Aula 204";
@@ -333,8 +338,18 @@ export function transition(current, action, payload = {}) {
       if (!m) throw Error("Mensaje no encontrado");
       if (!s.online)
         throw Error("Sin conexión. Restablécela antes de reintentar");
+      if(m.status==="sent") return {state:current,result:"Mensaje ya guardado"};
       m.status = "sent";
-      result = "Mensaje enviado";
+      result = "Mensaje guardado localmente";
+      break;
+    }
+    case "recommendRefuge": {
+      const r=leastOccupied(s);
+      s.selectedRefuge=r?.id ?? null;
+      s.route.destination=r ? "Refugio "+r.id : "Esperar asistencia";
+      s.route.step=2;
+      s.route.notice=r ? "Refugio accesible recomendado por ocupación: "+r.id : "Sin refugio accesible disponible.";
+      result=s.route.notice;
       break;
     }
     case "refuge": {
@@ -375,6 +390,7 @@ export function transition(current, action, payload = {}) {
         p.refuge = r.id;
         result = `Llegada confirmada en Refugio ${r.id}`;
       } else {
+        s.route.endedAt ??= Date.now();
         p.status = "safe";
         p.refuge = null;
         result = "Estás a salvo · Llegada confirmada";
@@ -390,11 +406,13 @@ export function transition(current, action, payload = {}) {
       }
       break;
     }
+    case "autoAssign":
     case "assign": {
       const r = req(payload.requestId || "R-014");
+      if(action==="autoAssign" && (r.assigned || r.status!=="pending")) return {state:current,result:"Solicitud ya atendida"};
       if (["rescued", "failed"].includes(r.status))
         throw Error("La solicitud no está pendiente de atención");
-      const b = s.brigadiers.find((x) => x.id === payload.brigadierId);
+      const b = action==="autoAssign" ? candidateFor(s,s.people.find(p=>p.id===r.personId)) : s.brigadiers.find(x=>x.id===payload.brigadierId);
       if (
         !b ||
         b.status === "offline" ||
@@ -414,6 +432,7 @@ export function transition(current, action, payload = {}) {
         )
           old.status = "available";
       }
+      r.dispatchAt = null;
       r.assigned = b.id;
       r.status = "assigned";
       b.status = "mission";
@@ -482,6 +501,27 @@ export function transition(current, action, payload = {}) {
       result = `${b.name}: sector ${b.sector}`;
       break;
     }
+    case "testSigns":
+      s.brigadiers[0].signs = !s.brigadiers[0].signs;
+      result="Competencia del perfil ficticio actualizada";break;
+    case "lossStart": {
+      const b=s.brigadiers.find(b=>b.id===payload.id);
+      if(!b || b.status==="offline") throw Error("Brigadista sin conexión");
+      b.lossAt=Date.now()+30000;
+      result="Pérdida de señal de prueba iniciada · 30 s";break;
+    }
+    case "lossEnd": {
+      const b=s.brigadiers.find(b=>b.id===payload.id);
+      if(!b?.lossAt || Date.now()<b.lossAt) throw Error("Plazo de desconexión pendiente");
+      b.status="offline";delete b.lossAt;result=b.name+" · Desconectado en el escenario";break;
+    }
+    case "moveSample": {
+      const person=s.people.find(p=>p.id===payload.id);
+      if(!person) throw Error("Persona no encontrada");
+      person.location=person.location==="Corredor norte"?"Aula 204":"Corredor norte";
+      if(person===p && s.watch?.type==="inactividad") s.watch.deadline=Date.now()+120000;
+      result="Posición de prueba actualizada";break;
+    }
     case "brigadierStatus": {
       const b = s.brigadiers.find((x) => x.id === payload.id);
       if (
@@ -534,6 +574,8 @@ export function transition(current, action, payload = {}) {
       p.priority = false;
       s.watch = {type:"inactividad",deadline:Date.now()+120000};
       s.closed = false;
+      s.alert.deliveryId=payload.deliveryId;
+      s.route.startedAt=Date.now();delete s.route.endedAt;
       s.route.blocked = true;
       s.route.obstructions = [];
       s.selectedRefuge = null;
@@ -576,6 +618,7 @@ export function transition(current, action, payload = {}) {
       for (const p of s.people.filter(
         (p) => p.sector === payload.sector && p.status !== "safe",
       )) {
+        s.route.endedAt ??= Date.now();
         p.status = "safe";
         p.refuge = null;
         n++;
@@ -652,7 +695,8 @@ export function transition(current, action, payload = {}) {
     detail: result,
     at: Date.now(),
     actor: s.role,
-    ...(action === "emit" ? {event: payload.event, scope: payload.scope} : {}),
+    ...(action==="sos" && payload.fail ? {failed:true}:{}),
+    ...(action === "emit" ? {deliveryId:payload.deliveryId,event: payload.event, scope: payload.scope} : {}),
     ...(action === "rescue" ? {missions: [...new Set(payload.ids)]} : {}),
   });
   return { state: s, result };
@@ -697,7 +741,8 @@ export function reportRows(s) {
       "Fecha ISO",
     ],
     ["Resumen","","Tasa de evacuación","","","",Math.round(100*counts(s).safe/s.people.length)+" %"],
-    ["Resumen","","Solicitudes fallidas","","","",s.sos.filter(r=>r.status==="failed").length],
+    ["Resumen","","Solicitudes fallidas","","","",incidents(s).filter(e=>e.action==="sos").length],
+    ...incidents(s).map(e=>["Incidencia",e.id,e.action,e.actor,"","","",e.detail,new Date(e.at).toISOString()]),
     ...s.people.map((p) => [
       "Persona",
       p.id,

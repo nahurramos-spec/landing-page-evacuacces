@@ -43,6 +43,7 @@ jobs:
           EVIDENCE_DIR=docs/evidencias/ci/puntuales node tests/targeted.mjs
           node tests/native-screens.mjs
           node tests/core-audit.mjs
+          node tests/defense.mjs
           EVIDENCE_DIR=docs/evidencias/ci/aceptacion node tests/acceptance-flows.mjs
           npm run build
           EVIDENCE_DIR=docs/evidencias/ci/paquete npm run test:static

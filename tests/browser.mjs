@@ -240,8 +240,7 @@ await run(
       .click();
     assert.equal((await stored()).messages[1].status, "pending");
     await click("network");
-    await click("retryMessage");
-    assert.equal((await stored()).messages[1].status, "sent");
+    await expect.poll(async()=>(await stored()).messages[1].status).toBe("sent");
     assert.equal((await stored()).messages.length, 2);
   },
 );
