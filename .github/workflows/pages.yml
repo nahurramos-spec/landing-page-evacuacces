@@ -27,7 +27,14 @@ jobs:
       - run: npm run test:state:evidence
         env:
           EVIDENCE_DIR: docs/evidencias/ci/estado
-      - run: npx playwright install --with-deps chromium
+      - name: Preparar navegador para las pruebas
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+            google-chrome --version
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Comprobar aplicación y paquete estático
         shell: bash
         run: |
