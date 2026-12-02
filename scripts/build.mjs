@@ -1,4 +1,4 @@
-import { cp, copyFile, lstat, mkdir, rm } from "node:fs/promises";
+import { cp, copyFile, readFile, writeFile, lstat, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -12,8 +12,9 @@ const existing = await lstat(output).catch(error => {
 if (existing?.isSymbolicLink()) throw new Error("dist/ no puede ser un enlace simbólico");
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
-for (const name of ["css", "js", "assets", "docs"])
-  await cp(path.join(root, name), path.join(output, name), { recursive: true, filter: source => path.relative(root,source).split(path.sep).join("/") !== "docs/evidencias/ci" });
-for (const name of ["index.html", "README.md", ".nojekyll"])
-  await copyFile(path.join(root, name), path.join(output, name));
-console.log("Sitio estático preparado en dist/");
+for (const name of ["css", "js", "assets"])
+  await cp(path.join(root, name), path.join(output, name), { recursive: true });
+await copyFile(path.join(root, "favicon.ico"), path.join(output, "favicon.ico"));
+const html = await readFile(path.join(root, "pages/index.html"), "utf8");
+await writeFile(path.join(output, "index.html"), html.replaceAll('="../', '="./'));
+console.log("Sitio preparado en dist/");

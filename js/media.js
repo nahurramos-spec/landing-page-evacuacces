@@ -36,7 +36,7 @@ export function recordingSession(onSave, onStatus) {
 async function qrDecoder() {
   if (window.BarcodeDetector && (await BarcodeDetector.getSupportedFormats()).includes("qr_code"))
     return new BarcodeDetector({formats:["qr_code"]});
-  await import("../assets/vendor/jsqr/jsQR.js");
+  await import("./vendor/jsqr/jsQR.js");
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d", {willReadFrequently:true});
   return {detect(video) {

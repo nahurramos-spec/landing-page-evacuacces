@@ -1,3 +1,4 @@
+import {assetUrl} from "./ui.js";
 import { screenStates, relatedActions } from "./screen-states.js";
 import { btn, esc, panel } from "./ui.js";
 import {receipts} from "./tab-alerts.js";
@@ -71,7 +72,7 @@ export function secondaryView(view, state, review = {}) {
   const icons = { voz:["volume",64], bloqueo:["warning",48], lleno:["warning",56], mensaje_ok:["imgFrame2-499",56] };
   if (icons[view]) {
     const [asset, size] = icons[view];
-    body = `<img src="assets/icons/${asset}.svg" width="${size}" height="${size}" alt="">` + body;
+    body = `<img src="${assetUrl(`assets/icons/${asset}.svg`)}" width="${size}" height="${size}" alt="">` + body;
   }
   return { title: heading.text || crumb.text, breadcrumb: esc(crumb.text), body: view === "offline" ? map(state) + body : body };
 }

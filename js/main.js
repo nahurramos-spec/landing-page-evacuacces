@@ -14,7 +14,7 @@ import {
   panel,
   entries,
   entryButtons,
-  environmentNotice,
+  assetUrl,
 } from "./ui.js";
 import {recordingSession,scanRefuge} from "./media.js";
 import {offlineManual} from "./manual.js";
@@ -205,7 +205,7 @@ function render(focus = true) {
     return;
   }
   if (view === "recorridos") {
-    root.innerHTML = `<main id="main-content" class="demo-list proto-screen"><img class="proto-trazado" src="assets/icons/marca-trazado.svg" alt="" width="210" height="94" aria-hidden="true"><div class="proto-brand-row"><h1 tabindex="-1"><a href="#landing" aria-label="EvacuAccess, volver a la portada">EvacuAccess</a></h1><img class="proto-logo" src="assets/icons/evacuaccess-logo.svg" alt="" width="48" height="48"></div><h2>Prototipo académico · <span class="desktop-text">Desktop</span><span class="mobile-text">Mobile</span></h2><p>Elige un recorrido. Todos pertenecen a la misma plataforma; no hay saltos entre dispositivos.</p><div class="proto-list">${entryButtons()}</div><p class="proto-footnote">Integraciones simuladas. Sin destellos, comunicaciones externas ni protocolos físicos no validados.</p></main>`;
+    root.innerHTML = `<main id="main-content" class="demo-list proto-screen"><img class="proto-trazado" src="${assetUrl(`assets/icons/marca-trazado.svg`)}" alt="" width="210" height="94" aria-hidden="true"><div class="proto-brand-row"><h1 tabindex="-1"><a href="#landing" aria-label="EvacuAccess, volver a la portada">EvacuAccess</a></h1><img class="proto-logo" src="${assetUrl(`assets/icons/evacuaccess-logo.svg`)}" alt="" width="48" height="48"></div><h2>Prototipo académico · <span class="desktop-text">Desktop</span><span class="mobile-text">Mobile</span></h2><p>Elige un recorrido. Todos pertenecen a la misma plataforma; no hay saltos entre dispositivos.</p><div class="proto-list">${entryButtons()}</div><p class="proto-footnote">Integraciones simuladas. Sin destellos, comunicaciones externas ni protocolos físicos no validados.</p></main>`;
     document.title = "EvacuAccess · Prototipo académico";
     return;
   }
@@ -240,7 +240,7 @@ function render(focus = true) {
   const side = noNav
     ? ""
     : `<nav class="sidebar" id="role-navigation" aria-label="Navegación del rol"><p class="sidebar-title">${state.role === "admin" ? "Centro de control" : state.role === "brigadista" ? "Brigada · Sector norte" : "Mi EvacuAccess"}</p>${links.map(([v, label]) => (v === view ? `<span class="btn outline current" aria-current="page">${label}</span>` : `<a class="btn outline" href="#/${v}">${label}</a>`)).join("")}<p class="system-state"><span class="status-dot" aria-hidden="true">●</span> Sistemas simulados<br>Actualización muestra</p></nav>`;
-  root.innerHTML = `<div class="app" data-ui><header class="app-header"><a class="brand" href="#landing">EvacuAccess</a><img class="institution-logo" src="assets/icons/evacuaccess-logo.svg" width="32" height="32" alt=""><p class="context">Sede Central · Edificio B | Prototipo académico</p><p class="mobile-context">Web · Demo</p>${!noNav ? '<button type="button" class="menu-toggle" data-action="menu" aria-controls="role-navigation" aria-expanded="false">Menú</button>' : ""}</header><div class="workspace">${side}<div class="work-panel"><main id="main-content" class="scroll-area"><div data-view="${view}" class="content ${data.emergency ? "alert-view" : ""}" ${data.hu ? `data-hu="${data.hu}"` : ""}><p class="breadcrumb">${data.breadcrumb || `${state.role === "admin" ? "Administrador" : state.role === "brigadista" ? "Brigadista" : state.role === "visitante" ? "Visitante" : "Usuario"} · Sede Central / Edificio B`}</p><h1 tabindex="-1">${titleHTML(data.title)}</h1>${feedback ? `<div class="feedback ${isError ? "error" : ""}" ${isError ? 'role="alert"' : ""}>${esc(feedback)}</div>` : ""}${data.body}${tools()}</div></main><footer class="persistent" aria-label="Acciones persistentes">${footer(view)}</footer></div></div></div>`;
+  root.innerHTML = `<div class="app" data-ui><header class="app-header"><a class="brand" href="#landing">EvacuAccess</a><img class="institution-logo" src="${assetUrl(`assets/icons/evacuaccess-logo.svg`)}" width="32" height="32" alt=""><p class="context">Sede Central · Edificio B | Prototipo académico</p><p class="mobile-context">Web · Demo</p>${!noNav ? '<button type="button" class="menu-toggle" data-action="menu" aria-controls="role-navigation" aria-expanded="false">Menú</button>' : ""}</header><div class="workspace">${side}<div class="work-panel"><main id="main-content" class="scroll-area"><div data-view="${view}" class="content ${data.emergency ? "alert-view" : ""}" ${data.hu ? `data-hu="${data.hu}"` : ""}><p class="breadcrumb">${data.breadcrumb || `${state.role === "admin" ? "Administrador" : state.role === "brigadista" ? "Brigadista" : state.role === "visitante" ? "Visitante" : "Usuario"} · Sede Central / Edificio B`}</p><h1 tabindex="-1">${titleHTML(data.title)}</h1>${feedback ? `<div class="feedback ${isError ? "error" : ""}" ${isError ? 'role="alert"' : ""}>${esc(feedback)}</div>` : ""}${data.body}${tools()}</div></main><footer class="persistent" aria-label="Acciones persistentes">${footer(view)}</footer></div></div></div>`;
   document.title = `${data.title} · EvacuAccess`;
   root.querySelectorAll("details[data-panel]").forEach((node) => {
     node.open = openedPanels.includes(node.dataset.panel);
@@ -344,7 +344,7 @@ document.addEventListener("click", (e) => {
       const safeExit=view==="ruta";
       const id=safeExit?"SALIDA":state.selectedRefuge;
       if(!["A","B","SALIDA"].includes(id)) break;
-      openDialog("Leer QR de llegada",`<p>Cámara de prueba · ${safeExit?"Salida segura":"Refugio "+id}. Solo se acepta el QR de este escenario.</p><a href="assets/images/qr-refugio-${id}.png" download>Descargar código de ejemplo</a><video muted playsinline style="width:100%"></video><p role="status"></p>`);
+      openDialog("Leer QR de llegada",`<p>Cámara de prueba · ${safeExit?"Salida segura":"Refugio "+id}. Solo se acepta el QR de este escenario.</p><a href="${assetUrl(`assets/images/qr-refugio-${id}.png`)}" download>Descargar código de ejemplo</a><video muted playsinline style="width:100%"></video><p role="status"></p>`);
       camera=new AbortController();
       scanRefuge(dialog.querySelector("video"),id,camera.signal,(ok,message)=>{
         if(ok && (safeExit || id===state.selectedRefuge)){closeDialog();if(commit("arrive",{refuge:!safeExit}) && safeExit){ arrivalFeedback(); location.hash="/seguro"; }}
@@ -484,7 +484,7 @@ document.addEventListener("click", (e) => {
     case "showCard":
       openDialog(
         "Tarjeta de comunicación",
-        `<div class="enlarged-card"><img src="assets/icons/${cardIcon(payload.icon)}.svg" alt=""><p>${esc(payload.message)}</p></div>${btn("sendCard", "Enviar necesidad", { hu: "HU-12", payload })}`,
+        `<div class="enlarged-card"><img src="${assetUrl(`assets/icons/${cardIcon(payload.icon)}.svg`)}" alt=""><p>${esc(payload.message)}</p></div>${btn("sendCard", "Enviar necesidad", { hu: "HU-12", payload })}`,
       );
       break;
     case "sendCard":

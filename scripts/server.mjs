@@ -4,6 +4,7 @@ import { resolve, extname, sep } from "node:path";
 const base = resolve("."),
   port = Number(process.env.PORT || 4173);
 const types = {
+  ".ico": "image/x-icon",
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -22,7 +23,7 @@ export const server = http.createServer(async (req, res) => {
       ),
       file = resolve(
         base,
-        "." + (pathname.endsWith("/") ? pathname + "index.html" : pathname),
+        "." + (pathname === "/" || pathname === "/index.html" ? "/pages/index.html" : pathname.endsWith("/") ? pathname + "index.html" : pathname),
       );
     if (file !== base && !file.startsWith(base + sep)) {
       res.writeHead(403);

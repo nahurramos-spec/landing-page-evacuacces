@@ -1,6 +1,10 @@
 # Resultados de QA
 
-## Auditoría del 1 de diciembre de 2026
+## Resultado vigente
+
+La matriz registra **46 criterios verificados, 31 parciales y 13 pendientes** entre las 30 HU core. Las pruebas automatizadas cubren los comportamientos reproducibles en navegador. [Matriz por criterio](hu-trazabilidad.md)
+
+## Antecedente de auditoría del 1 de diciembre de 2026
 
 Se revisaron las 30 historias y sus tres criterios del Product Backlog. Resultado individual: **34 verificados, 38 parciales y 18 pendientes**. Las pruebas de software aprobadas incluyen casos de rechazo, modos de prueba y confirmaciones locales. [Matriz individual](hu-trazabilidad.md)
 
@@ -66,7 +70,7 @@ Ejecución: 2026-11-23T01:00:09.371Z. 7 casos aprobados y 0 fallidos. 24 captura
 
 ## Reorganización y entrega
 
-Las pruebas anteriores se ejecutaron tras el traslado a js/main.js y assets/images/. Los 25 estilos y recursos visuales conservan su SHA-256. Se añadió una prueba de compatibilidad con las sesiones guardadas anteriormente. Véase [organización del repositorio](organizacion-repositorio.md) y [estado de publicación](despliegue.json).
+Las pruebas anteriores se ejecutaron tras el traslado a js/main.js y assets/images/. Los 25 estilos y recursos visuales conservan su SHA-256. Se añadió una prueba de compatibilidad con las sesiones guardadas anteriormente. Véase [organización del repositorio](organizacion-repositorio.md) y [estado de publicación](antecedentes/despliegue-2026-11.json).
 
 ## Verificación de GitHub Pages
 

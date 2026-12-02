@@ -17,9 +17,9 @@ export const go = (view, label, kind = "outline", hu = "") =>
 export const panel = (title, body, kind = "", hu = "") =>
   `<section class="panel ${kind}" ${hu ? `data-hu="${hu}"` : ""}><h2>${esc(title)}</h2>${body}</section>`;
 export const icon = (name, alt = "", cls = "") =>
-  `<img class="icon ${cls}" src="assets/icons/${name}.svg" alt="${esc(alt)}">`;
+  `<img class="icon ${cls}" src="${assetUrl(`assets/icons/${name}.svg`)}" alt="${esc(alt)}">`;
 export const note = (t) => `<p class="small-copy muted">${t}</p>`;
-export const environmentNotice = () => "";
+export const assetUrl = path => new URL("../" + path, import.meta.url).href;
 export const controls = (id,body) => `<details data-panel="${esc(id)}"><summary>Escenario de prueba</summary><div class="stack">${body}</div></details>`;
 // Conserva los registros anteriores; adapta únicamente su presentación.
 export const productText = (value) => String(value ?? "");

@@ -11,14 +11,14 @@ async function files(folder) {
     ? files(`${folder}/${entry.name}`)
     : `${folder}/${entry.name}`))).flat();
 }
-const paths = ["index.html", ...await files("css"), ...await files("js"), ...await files("assets")];
+const paths = (await files("dist")).map(file => file.slice("dist/".length));
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 const results = await Promise.all(paths.map(async file => {
   try {
     const response = await fetch(new URL(file, base), { signal: AbortSignal.timeout(20000) });
     const actual = Buffer.from(await response.arrayBuffer());
-    const expected = await fs.readFile(file);
-    const text = /\.(html|css|js|svg|txt)$/.test(file);
+    const expected = await fs.readFile("dist/"+file);
+    const text = file.endsWith("/LICENSE") || /\.(html|css|js|svg|txt)$/.test(file);
     const normalize = value => text ? Buffer.from(value.toString("utf8").replaceAll("\r\n", "\n")) : value;
     const matches = digest(normalize(actual)) === digest(normalize(expected));
     return { file, url: response.url, httpStatus: response.status, contentType: response.headers.get("content-type"), bytes: actual.length, matchesSource: matches, status: response.ok && matches ? "APROBADA" : "FALLÓ" };

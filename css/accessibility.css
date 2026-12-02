@@ -171,3 +171,90 @@ html.contrast {
     background: #fff;
   }
 }
+
+.contrast .screen-group.surface { background: black; color: #ffd600; }
+.contrast .app-header::after { background: currentColor; }
+html[data-text-size="200"] .radio-choices {
+  flex-direction: column;
+}
+@media print {
+  .environment-notice,
+  .scenario-controls,
+  .workspace-options {
+    display: none !important;
+  }
+}
+html[data-text-size="200"] .landing h1,
+html[data-text-size="200"] .landing h2,
+html[data-text-size="200"] .landing h3,
+html[data-text-size="200"] .landing p {
+  overflow-wrap: anywhere;
+}
+html[data-text-size="200"] .landing .hero,
+html[data-text-size="200"] .landing .problem,
+html[data-text-size="200"] .landing .solution,
+html[data-text-size="200"] .landing .profiles,
+html[data-text-size="200"] .landing .team,
+html[data-text-size="200"] .feature-list,
+html[data-text-size="200"] .team-cards {
+  grid-template-columns: 1fr;
+}
+.enlarged-card img {
+  width: 32px;
+  height: 32px;
+}
+.choice:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.contrast .persistent .btn.danger {
+  background: #000;
+  color: #ffd600;
+}
+html[data-text-size="200"] .app-header {
+  flex-wrap: wrap;
+}
+html[data-text-size="200"] .mobile-context {
+  display: none;
+}
+html[data-text-size="200"] .metrics {
+  grid-template-columns: 1fr;
+}
+html[data-text-size="200"] .dashboard-grid {
+  grid-template-columns: 1fr;
+}
+html[data-text-size="200"] .card-grid {
+  grid-template-columns: 1fr;
+}
+html[data-text-size="200"] .floorplan {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows:
+    minmax(140px, auto) minmax(140px, auto) 100px minmax(140px, auto)
+    minmax(140px, auto);
+  gap: 8px;
+}
+html[data-text-size="200"] .hall {
+  grid-row: 3;
+}
+html[data-text-size="200"] .marker {
+  font-size: 16px;
+}
+html[data-text-size="200"] .exit {
+  font-size: 18px;
+}
+html[data-text-size="200"] .persistent {
+  flex-wrap: wrap;
+}
+html[data-text-size="200"] .persistent > * {
+  flex-basis: 100%;
+}
+.contrast .sample-actions, .contrast [data-view="historial"] .panel, .contrast .panel.success-panel { background: #000; }
+html:not(.contrast) #ppe .safe-text { color: #185331; }
+.alert-view .emergency h2 { font-size: max(32px, 2rem); }
+html:not(.contrast) .alert-view .emergency { color: #fff; background: #902424; }
+html:not(.contrast) .alert-view .emergency h2 { color: #fff; }
+#dialog[open]:has(.enlarged-card) {
+  inset: 0; margin: 0; width: 100%; height: 100dvh; max-width: none;
+  max-height: none; box-sizing: border-box; border: 0; overflow: auto;
+}
+#dialog:has(.enlarged-card) #dialog-content { min-height: 100%; display: grid; align-content: center; gap: 1rem; }

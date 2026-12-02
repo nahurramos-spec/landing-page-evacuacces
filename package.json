@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node tests/server.mjs",
-    "build": "node tests/build.mjs",
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs",
     "test": "node --test tests/state.test.mjs",
     "test:state:evidence": "node tests/state-evidence.mjs",
     "test:browser": "node tests/browser.mjs",
