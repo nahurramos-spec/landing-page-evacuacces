@@ -6,7 +6,7 @@ import { STORAGE_KEY } from "../js/state.js";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const before = process.argv.includes("--before");
-const directory = process.env.EVIDENCE_DIR || "docs/evidencias/ci/aceptacion";
+const directory = process.env.EVIDENCE_DIR || "test-results/acceptance-flows";
 await fs.mkdir(directory, {recursive:true});
 const browser = await launchBrowser();
 try {

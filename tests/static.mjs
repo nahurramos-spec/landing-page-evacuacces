@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-const directory = process.env.EVIDENCE_DIR || "docs/evidencias";
+const directory = process.env.EVIDENCE_DIR || "test-results/static";
 await fs.mkdir(directory, { recursive: true });
 const results = [];
 const js = (await fs.readdir("js")).filter((x) => x.endsWith(".js"));
@@ -33,7 +33,7 @@ results.push({
   status: "APROBADA",
 });
 const rows = JSON.parse(
-  await fs.readFile("docs/figma/criterios-oficiales.json", "utf8"),
+  await fs.readFile("tests/fixtures/criterios-oficiales.json", "utf8"),
 );
 assert.equal(rows.length, 30);
 assert.equal(new Set(rows.map((r) => r.text[0].text)).size, 30);

@@ -6,7 +6,7 @@ import { initialState, STORAGE_KEY } from "../js/state.js";
 const browser = await launchBrowser();
 const context = await browser.newContext();
 const page = await context.newPage();
-const directory = process.env.EVIDENCE_DIR || "docs/evidencias";
+const directory = process.env.EVIDENCE_DIR || "test-results/targeted";
 await fs.mkdir(directory, { recursive: true });
 const results = [];
 for (const width of [1440, 390]) {

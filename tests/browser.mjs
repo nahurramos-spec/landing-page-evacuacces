@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import { initialState, transition, STORAGE_KEY } from "../js/state.js";
-const evidenceDirectory = process.env.EVIDENCE_DIR || "docs/evidencias";
+const evidenceDirectory = process.env.EVIDENCE_DIR || "test-results/navegador";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
 const browser = await launchBrowser();
 const context = await browser.newContext({
@@ -578,7 +578,7 @@ await run(
           view: v,
           width,
           path,
-          reference: `docs/figma/${width === 1440 ? d : m}.png`,
+          reference: `https://raw.githubusercontent.com/nahurramos-spec/landing-page-evacuacces/8acb5887f0810d452d610e84e7b95cf524b4f57c/docs/figma/${width === 1440 ? d : m}.png`,
           overflow,
         });
         const analysis = await new AxeBuilder({ page })

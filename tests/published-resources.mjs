@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 
 const base = process.env.BASE_URL;
 assert.ok(base, "Definir BASE_URL con la URL publicada que se desea verificar");
-const directory = process.env.EVIDENCE_DIR || "docs/evidencias/publicado";
+const directory = process.env.EVIDENCE_DIR || "test-results/published-resources";
 async function files(folder) {
   const entries = await fs.readdir(folder, { withFileTypes: true });
   return (await Promise.all(entries.map(entry => entry.isDirectory()

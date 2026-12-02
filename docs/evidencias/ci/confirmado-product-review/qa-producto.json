@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-01T14:50:54.479Z",
+  "baseURL": "http://127.0.0.1:4173",
+  "platform": "win32",
+  "results": [
+    {
+      "name": "SOS: aviso previo, cancelar sin registrar y confirmación local sin envío externo",
+      "status": "APROBADA"
+    },
+    {
+      "name": "Emisión: el alcance no se aplica antes de confirmar y se informa que no hay transmisión",
+      "status": "APROBADA"
+    },
+    {
+      "name": "Solicitudes: la tarjeta secundaria conserva la selección y asignación de R-015",
+      "status": "APROBADA"
+    },
+    {
+      "name": "Equipo: no se publican fichas vacías ni se inventan integrantes",
+      "status": "APROBADA"
+    },
+    {
+      "name": "Registros anteriores: historial preservado en reporte",
+      "status": "APROBADA"
+    },
+    {
+      "name": "Seis pantallas prioritarias: 390, 768, 1024 y 1440 px, fidelidad Figma, sin overflow ni infracciones axe",
+      "status": "APROBADA"
+    },
+    {
+      "name": "Sin errores de JavaScript ni solicitudes a servicios externos",
+      "status": "APROBADA"
+    }
+  ],
+  "screens": [
+    {
+      "view": "sos",
+      "width": 390,
+      "file": "docs/evidencias/ci/confirmado-product-review/sos-390.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "solicitudes",
+      "width": 390,
+      "file": "docs/evidencias/ci/confirmado-product-review/solicitudes-390.png",
+      "axeViolations": 0,
+      "fixture": "Prioridad activa"
+    },
+    {
+      "view": "visitante",
+      "width": 390,
+      "file": "docs/evidencias/ci/confirmado-product-review/visitante-390.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "mision",
+      "width": 390,
+      "file": "docs/evidencias/ci/confirmado-product-review/mision-390.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "admin",
+      "width": 390,
+      "file": "docs/evidencias/ci/confirmado-product-review/admin-390.png",
+      "axeViolations": 0,
+      "fixture": "Ascensores bloqueados"
+    },
+    {
+      "view": "landing",
+      "width": 390,
+      "file": "docs/evidencias/ci/confirmado-product-review/landing-390.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "sos",
+      "width": 768,
+      "file": "docs/evidencias/ci/confirmado-product-review/sos-768.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "solicitudes",
+      "width": 768,
+      "file": "docs/evidencias/ci/confirmado-product-review/solicitudes-768.png",
+      "axeViolations": 0,
+      "fixture": "Prioridad activa"
+    },
+    {
+      "view": "visitante",
+      "width": 768,
+      "file": "docs/evidencias/ci/confirmado-product-review/visitante-768.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "mision",
+      "width": 768,
+      "file": "docs/evidencias/ci/confirmado-product-review/mision-768.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "admin",
+      "width": 768,
+      "file": "docs/evidencias/ci/confirmado-product-review/admin-768.png",
+      "axeViolations": 0,
+      "fixture": "Ascensores bloqueados"
+    },
+    {
+      "view": "landing",
+      "width": 768,
+      "file": "docs/evidencias/ci/confirmado-product-review/landing-768.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "sos",
+      "width": 1024,
+      "file": "docs/evidencias/ci/confirmado-product-review/sos-1024.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "solicitudes",
+      "width": 1024,
+      "file": "docs/evidencias/ci/confirmado-product-review/solicitudes-1024.png",
+      "axeViolations": 0,
+      "fixture": "Prioridad activa"
+    },
+    {
+      "view": "visitante",
+      "width": 1024,
+      "file": "docs/evidencias/ci/confirmado-product-review/visitante-1024.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "mision",
+      "width": 1024,
+      "file": "docs/evidencias/ci/confirmado-product-review/mision-1024.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "admin",
+      "width": 1024,
+      "file": "docs/evidencias/ci/confirmado-product-review/admin-1024.png",
+      "axeViolations": 0,
+      "fixture": "Ascensores bloqueados"
+    },
+    {
+      "view": "landing",
+      "width": 1024,
+      "file": "docs/evidencias/ci/confirmado-product-review/landing-1024.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "sos",
+      "width": 1440,
+      "file": "docs/evidencias/ci/confirmado-product-review/sos-1440.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "solicitudes",
+      "width": 1440,
+      "file": "docs/evidencias/ci/confirmado-product-review/solicitudes-1440.png",
+      "axeViolations": 0,
+      "fixture": "Prioridad activa"
+    },
+    {
+      "view": "visitante",
+      "width": 1440,
+      "file": "docs/evidencias/ci/confirmado-product-review/visitante-1440.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "mision",
+      "width": 1440,
+      "file": "docs/evidencias/ci/confirmado-product-review/mision-1440.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    },
+    {
+      "view": "admin",
+      "width": 1440,
+      "file": "docs/evidencias/ci/confirmado-product-review/admin-1440.png",
+      "axeViolations": 0,
+      "fixture": "Ascensores bloqueados"
+    },
+    {
+      "view": "landing",
+      "width": 1440,
+      "file": "docs/evidencias/ci/confirmado-product-review/landing-1440.png",
+      "axeViolations": 0,
+      "fixture": "Estado inicial"
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

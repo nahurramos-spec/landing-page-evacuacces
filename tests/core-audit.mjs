@@ -6,7 +6,7 @@ import { initialState, STORAGE_KEY } from "../js/state.js";
 import { pathTo } from "../js/routes.js";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
-const directory = process.env.EVIDENCE_DIR || "docs/evidencias/ci/core";
+const directory = process.env.EVIDENCE_DIR || "test-results/core-audit";
 await fs.mkdir(directory,{recursive:true});
 const browser = await launchBrowser({args:["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"]});
 const results = {};

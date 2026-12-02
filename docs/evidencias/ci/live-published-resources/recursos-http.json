@@ -1,0 +1,475 @@
+{
+  "date": "2026-12-02T08:08:38.903Z",
+  "baseURL": "https://nahurramos-spec.github.io/landing-page-evacuacces/",
+  "comparison": "SHA-256 binario; CRLF/LF normalizado en texto por los atributos de Git",
+  "results": [
+    {
+      "file": "assets/fonts/Atkinson-Bold.ttf",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/fonts/Atkinson-Bold.ttf",
+      "httpStatus": 200,
+      "contentType": "font/ttf",
+      "bytes": 55256,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/fonts/Atkinson-Regular.ttf",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/fonts/Atkinson-Regular.ttf",
+      "httpStatus": 200,
+      "contentType": "font/ttf",
+      "bytes": 54348,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/fonts/OFL.txt",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 4352,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/evacuaccess-logo.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/evacuaccess-logo.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 638,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgBrigadista2-1147.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgBrigadista2-1147.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 267,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgBrigadista2-331.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgBrigadista2-331.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 237,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgFrame2-1459.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgFrame2-1459.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 704,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgFrame2-307.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgFrame2-307.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 323,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgFrame2-499.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgFrame2-499.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 1445,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgMaterialSymbolsOutlinedAccessible2-571.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgMaterialSymbolsOutlinedAccessible2-571.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 1827,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgMaterialSymbolsOutlinedAir2-571.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgMaterialSymbolsOutlinedAir2-571.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 1828,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgMaterialSymbolsOutlinedHeart2-571.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgMaterialSymbolsOutlinedHeart2-571.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 1740,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgMaterialSymbolsOutlinedLock2-571.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgMaterialSymbolsOutlinedLock2-571.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 1436,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgMaterialSymbolsOutlinedMedication2-571.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgMaterialSymbolsOutlinedMedication2-571.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 791,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgMaterialSymbolsOutlinedSmoke2-571.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgMaterialSymbolsOutlinedSmoke2-571.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 2143,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgMaterialSymbolsOutlinedWater2-571.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgMaterialSymbolsOutlinedWater2-571.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 1176,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgSosPrioritario2-1147.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgSosPrioritario2-1147.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 272,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgSosPrioritario2-331.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgSosPrioritario2-331.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 242,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgUsuarioSensorial2-1147.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgUsuarioSensorial2-1147.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 274,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/imgUsuarioSensorial2-331.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/imgUsuarioSensorial2-331.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 244,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/marca-trazado.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/marca-trazado.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 1007,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/shield.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/shield.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 677,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/volume.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/volume.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 810,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/icons/warning.svg",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/icons/warning.svg",
+      "httpStatus": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 610,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/images/carla.png",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/images/carla.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "bytes": 12020,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/images/luis.png",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/images/luis.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "bytes": 12580,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/images/qr-refugio-A.png",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/images/qr-refugio-A.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "bytes": 621,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/images/qr-refugio-B.png",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/images/qr-refugio-B.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "bytes": 587,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "assets/images/qr-refugio-SALIDA.png",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/assets/images/qr-refugio-SALIDA.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "bytes": 628,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "css/accessibility.css",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/css/accessibility.css",
+      "httpStatus": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 5760,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "css/responsive.css",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/css/responsive.css",
+      "httpStatus": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 8831,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "css/styles.css",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/css/styles.css",
+      "httpStatus": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 24225,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "favicon.ico",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/favicon.ico",
+      "httpStatus": 200,
+      "contentType": "image/vnd.microsoft.icon",
+      "bytes": 4620,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "index.html",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/index.html",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1706,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/administration.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/administration.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 15528,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/brigadier.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/brigadier.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 7758,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/evacuation.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/evacuation.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 19980,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/landing.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/landing.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 5741,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/main.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/main.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 32563,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/manual.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/manual.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 1548,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/map.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/map.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 3975,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/media.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/media.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 4088,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/routes.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/routes.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 1951,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/scenario.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/scenario.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 2168,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/screen-states.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/screen-states.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 35123,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/secondary-views.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/secondary-views.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 5952,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/state.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/state.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 26694,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/tab-alerts.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/tab-alerts.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 883,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/team.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/team.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 270,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/ui.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/ui.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 2547,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/vendor/jsqr/jsQR.js",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/vendor/jsqr/jsQR.js",
+      "httpStatus": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 256885,
+      "matchesSource": true,
+      "status": "APROBADA"
+    },
+    {
+      "file": "js/vendor/jsqr/LICENSE",
+      "url": "https://nahurramos-spec.github.io/landing-page-evacuacces/js/vendor/jsqr/LICENSE",
+      "httpStatus": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 11358,
+      "matchesSource": true,
+      "status": "APROBADA"
+    }
+  ]
+}

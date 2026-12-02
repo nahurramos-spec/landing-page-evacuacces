@@ -18,7 +18,7 @@ page.on("request", (r) => {
   if (!r.url().startsWith(base) && !r.url().startsWith("data:"))
     externalRequests.push(r.url());
 });
-const directory = process.env.EVIDENCE_DIR || "docs/evidencias/revision-producto";
+const directory = process.env.EVIDENCE_DIR || "test-results/product-review";
 await fs.mkdir(directory, { recursive: true });
 async function fixture(view, role = "usuario", modify) {
   let s = initialState();

@@ -1,0 +1,43 @@
+{
+  "base": "http://127.0.0.1:4173/",
+  "results": [
+    "Competencia gestual, asignación, ancho de paso, refugios por piso, margen temporal, censo por piso e historial de fallas",
+    {
+      "width": 1440,
+      "mode": 0,
+      "emergencia": {
+        "px": 32,
+        "ratio": 8.523820744753126
+      }
+    },
+    {
+      "width": 1440,
+      "mode": 1,
+      "emergencia": {
+        "px": 32,
+        "ratio": 14.870626917122761
+      }
+    },
+    "Tarjeta a pantalla completa, salida, locuciones por tramo y repetición, cronómetro y menor ocupación · 1440",
+    {
+      "width": 390,
+      "mode": 0,
+      "emergencia": {
+        "px": 36,
+        "ratio": 5.434613714894552
+      }
+    },
+    {
+      "width": 390,
+      "mode": 1,
+      "emergencia": {
+        "px": 36,
+        "ratio": 14.870626917122761
+      }
+    },
+    "Tarjeta a pantalla completa, salida, locuciones por tramo y repetición, cronómetro y menor ocupación · 390",
+    "Incendio, prioridad temporizada en solicitudes y mapa, PDF y Excel con rescate de 310 s, incidencia y fallo histórico; piso verde solo después del censo completo",
+    "SOS desde la portada: Carla asignada automáticamente por competencia gestual en el mismo piso",
+    "Dashboard 1920 y 2560, emisión con un acuse de otra pestaña y persistencia, desconexión, 65 marcadores, posición de prueba, franja de necesidades y reintento único"
+  ]
+}

@@ -157,7 +157,7 @@ try{
   await expect.poll(async()=>(await saved(p)).messages[0].status).toBe("sent");
   assert.equal((await saved(p)).messages.length,1);
   results.push("Dashboard 1920 y 2560, emisión con un acuse de otra pestaña y persistencia, desconexión, 65 marcadores, posición de prueba, franja de necesidades y reintento único");
-  const output=process.env.EVIDENCE_DIR || "docs/evidencias/ci/defensa";
+  const output=process.env.EVIDENCE_DIR || "test-results/defense";
   await fs.mkdir(output,{recursive:true});await fs.writeFile(output+"/defensa.json",JSON.stringify({base,results},null,2));
   console.log(JSON.stringify(results,null,2));
 }finally{await browser.close();}

@@ -1,9 +1,18 @@
 import { launchBrowser } from "./browser-config.mjs";
 import fs from "node:fs/promises";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
+const output = process.env.EVIDENCE_DIR || "test-results/visual";
+await fs.mkdir(output, { recursive: true });
 const qa = JSON.parse(
-  await fs.readFile("docs/evidencias/qa-browser.json", "utf8"),
+  await fs.readFile(process.env.QA_REPORT || "test-results/navegador/qa-browser.json", "utf8"),
 );
+for (const item of qa.visual) {
+  const response = await fetch(item.reference);
+  if (!response.ok) throw new Error(item.reference + ": " + response.status);
+  const file = output + "/" + new URL(item.reference).pathname.split("/").pop();
+  await fs.writeFile(file, Buffer.from(await response.arrayBuffer()));
+  item.reference = file;
+}
 const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 1200, height: 1000 } }),
   metrics = [];
@@ -18,7 +27,7 @@ for (const width of [1440, 390]) {
       .locator("img")
       .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
     await page.screenshot({
-      path: `docs/evidencias/comparacion-${width}-${offset / 4 + 1}.png`,
+      path: `${output}/comparacion-${width}-${offset / 4 + 1}.png`,
       fullPage: true,
     });
   }
@@ -70,7 +79,7 @@ for (const width of [1440, 390]) {
   }
 }
 await fs.writeFile(
-  "docs/evidencias/comparacion-pixeles.json",
+  `${output}/comparacion-pixeles.json`,
   JSON.stringify(
     {
       method:
